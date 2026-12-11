@@ -1,9 +1,14 @@
 import './training';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { DatePipe, NgTemplateOutlet, NgClass } from '@angular/common';
+
 import { Color } from '../enums/Color';
+import { MessageType } from '../enums/message-type.enum';
 import { Collection } from './collection';
-import { DatePipe } from '@angular/common';
+import { MessageService } from './message.service';
+import { StorageService } from './storage.service';
+import { Message } from './message.interface';
 
 interface Feature {
   icon: string;
@@ -13,11 +18,14 @@ interface Feature {
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, NgTemplateOutlet, NgClass],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+  private readonly messageService: MessageService = inject(MessageService);
+  private readonly storage: StorageService = inject(StorageService);
+  readonly MessageType: typeof MessageType = MessageType;
 
   companyName: string = 'РУМТИБЕТ';
   currentDate: Date = new Date();
@@ -28,6 +36,10 @@ export class AppComponent {
   selectedParticipants: string = '';
   liveInputValue: string = '';
   isLoading: boolean = true;
+
+  get messages(): ReadonlyArray<Message> {
+    return this.messageService.messages;
+  }
 
   features: Feature[] = [
     {
@@ -54,36 +66,35 @@ export class AppComponent {
     this.saveLastVisitDate();
     this.saveVisitCount();
 
-    const strings = new Collection<string>(['Привет', 'Мир']);
+    const strings: Collection<string> = new Collection<string>(['Привет', 'Мир']);
     console.log('Строки:', strings.getAll());
     strings.remove(0);
     console.log('После удаления:', strings.getAll());
 
-    const numbers = new Collection<number>([1, 2, 3]);
+    const numbers: Collection<number> = new Collection<number>([1, 2, 3]);
     console.log('Числа:', numbers.getAll());
     numbers.replace(0, 100);
     console.log('После замены:', numbers.getAll());
 
-    setInterval(() => {
+    setInterval((): void => {
       this.currentDate = new Date();
     }, 1000);
 
-    setTimeout(() => {
+    setTimeout((): void => {
       this.isLoading = false;
     }, 2000);
   }
-
   isPrimaryColor(color: Color): boolean {
     return [Color.Red, Color.Green, Color.Blue].includes(color);
   }
 
   saveLastVisitDate(): void {
-    localStorage.setItem('lastVisitDate', new Date().toISOString());
+    this.storage.set('lastVisitDate', new Date().toISOString());
   }
 
   saveVisitCount(): void {
-    const current = Number(localStorage.getItem('visitCount') || 0);
-    localStorage.setItem('visitCount', String(current + 1));
+    const current: number = this.storage.get<number>('visitCount') || 0;
+    this.storage.set('visitCount', current + 1);
   }
 
   increment(): void {
@@ -100,4 +111,11 @@ export class AppComponent {
     this.showDate = !this.showDate;
   }
 
+  addTestMessage(type: MessageType, title: string): void {
+    this.messageService.addMessage(title, 'Message Content', type);
+  }
+
+  closeMessage(id: number): void {
+    this.messageService.closeMessage(id);
+  }
 }
