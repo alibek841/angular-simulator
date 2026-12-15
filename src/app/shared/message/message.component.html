@@ -1,0 +1,16 @@
+<div class="messages-container">
+  @for (message of messageService.messages; track message.id) {
+    <div class="message" [ngClass]="'message--' + message.type">
+      <div class="message__icon">
+        <img src="images/star-icon.svg" alt="Иконка" class="message-icon-img"> 
+      </div>
+      <div class="message__content">
+        <div class="message__title">{{ message.title }}</div>
+        <div class="message__text">{{ message.text }}</div>
+      </div>
+      <button class="message__close" [id]="'close-message-' + message.id" (click)="messageService.closeMessage(message.id)">
+        <img src="images/close-icon.svg" alt="Закрыть" class="message__close-icon">
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,34 @@
+<header class="header">
+  <div class="header__container">
+
+    <div class="header__logo">
+      <img src="images/mountain-icon.svg" alt="Лого">
+      <span>РУМТИБЕТ</span>
+    </div>
+
+    <nav class="header__nav">
+      @for (item of navItems; track item.id) {
+        @if (item.isRoute) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            [id]="item.id"
+          >
+            {{ item.label }}
+          </a>
+        } @else {
+          <a href="#" [id]="item.id">{{ item.label }}</a>
+        }
+      }
+    </nav>
+
+    <button
+      class="header__button"
+      type="button"
+      id="consultation-button">
+      Консультация
+    </button>
+
+  </div>
+</header>

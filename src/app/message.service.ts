@@ -7,13 +7,13 @@ import { MessageType } from '../enums/message-type.enum';
 })
 export class MessageService {
   private _messages: Message[] = [];
-  private _nextId: number = 1; 
+  private _nextId: number = 1;
 
   get messages(): ReadonlyArray<Message> {
     return this._messages;
   }
 
-  addMessage(title: string, text: string, type: MessageType): void {
+  private addMessage(title: string, text: string, type: MessageType): void {
     const newMessage: Message = {
       id: this._nextId++,
       title,
@@ -26,6 +26,22 @@ export class MessageService {
     setTimeout(() => {
       this.closeMessage(newMessage.id);
     }, 5000);
+  }
+
+  showSuccess(text: string): void {
+    this.addMessage('Успех', text, MessageType.SUCCESS);
+  }
+
+  showInfo(text: string): void {
+    this.addMessage('Информация', text, MessageType.INFO);
+  }
+
+  showWarn(text: string): void {
+    this.addMessage('Внимание', text, MessageType.WARNING);
+  }
+
+  showError(text: string): void {
+    this.addMessage('Ошибка', text, MessageType.ERROR);
   }
 
   closeMessage(id: number): void {
