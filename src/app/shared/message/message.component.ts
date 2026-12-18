@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { MessageService } from '../../message.service';
-import { NgClass } from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-message',
-  imports: [NgClass],
+  imports: [CommonModule],
   templateUrl: './message.component.html',
   styleUrl: './message.component.scss',
 })
