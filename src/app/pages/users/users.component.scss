@@ -1,0 +1,51 @@
+.users-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 120px 20px 60px;
+}
+
+.users-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #18121E;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.user-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+
+  &__name {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #18121E;
+  }
+
+  &__username {
+    font-size: 13px;
+    color: #999;
+    margin: 0 0 12px;
+  }
+
+  &__email,
+  &__phone,
+  &__website,
+  &__city,
+  &__company {
+    font-size: 14px;
+    color: #555;
+    margin: 0 0 6px;
+    line-height: 1.4;
+  }
+}
