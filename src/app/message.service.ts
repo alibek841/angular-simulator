@@ -1,17 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Message } from './message.interface';
 import { MessageType } from '../enums/message-type.enum';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MessageService {
-  private _messages: Message[] = [];
+  private readonly _messagesSubject: BehaviorSubject<Message[]> = new BehaviorSubject<Message[]>([]);
+  readonly messages$: Observable<Message[]> = this._messagesSubject.asObservable();
   private _nextId: number = 1;
-
-  get messages(): ReadonlyArray<Message> {
-    return this._messages;
-  }
 
   private addMessage(title: string, text: string, type: MessageType): void {
     const newMessage: Message = {
@@ -21,9 +19,10 @@ export class MessageService {
       type,
     };
 
-    this._messages = [newMessage, ...this._messages];
+    const current: Message[] = this._messagesSubject.getValue();
+    this._messagesSubject.next([newMessage, ...current]);
 
-    setTimeout(() => {
+    setTimeout((): void => {
       this.closeMessage(newMessage.id);
     }, 5000);
   }
@@ -45,6 +44,7 @@ export class MessageService {
   }
 
   closeMessage(id: number): void {
-    this._messages = this._messages.filter((m: Message) => m.id !== id);
+    const current: Message[] = this._messagesSubject.getValue();
+    this._messagesSubject.next(current.filter((message: Message) => message.id !== id));
   }
 }

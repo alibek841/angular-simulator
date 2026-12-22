@@ -1,1 +1,19 @@
-<p>users works!</p>
+<div class="users-page">
+  <h1 class="users-title">Пользователи</h1>
+
+  @if (users$ | async; as users) {
+    <div class="users-grid">
+      @for (user of users; track user.id) {
+        <div class="user-card" [id]="'user-card-' + user.id">
+          <h2 class="user-card__name">{{ user.name }}</h2>
+          <p class="user-card__username">&#64;{{ user.username }}</p>
+          <p class="user-card__email">{{ user.email }}</p>
+          <p class="user-card__phone">{{ user.phone }}</p>
+          <p class="user-card__website">{{ user.website }}</p>
+          <p class="user-card__city">{{ user.address.city }}</p>
+          <p class="user-card__company">{{ user.company.name }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>
