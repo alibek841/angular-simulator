@@ -14,9 +14,9 @@ import { UserService } from '../../user.service';
 export class UsersComponent implements OnInit {
   private readonly userService: UserService = inject(UserService);
 
-  public readonly users$: Observable<User[]> = this.userService.getUsers();
+  readonly users$: Observable<User[]> = this.userService.getUsers();
 
-  public ngOnInit(): void {
+  ngOnInit(): void {
     this.userService.loadUsers().subscribe();
   }
 }

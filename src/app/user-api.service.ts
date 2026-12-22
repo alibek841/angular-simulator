@@ -10,7 +10,7 @@ export class UserApiService {
   private readonly http: HttpClient = inject(HttpClient);
   private readonly apiUrl: string = 'https://jsonplaceholder.typicode.com/users';
 
-  public getUsers(): Observable<User[]> {
+  getUsers(): Observable<User[]> {
     return this.http.get<User[]>(this.apiUrl);
   }
 }

@@ -10,21 +10,21 @@ import {MessageService} from './message.service';
 })
 export class UserService {
   private readonly userApi: UserApiService = inject(UserApiService);
- private readonly loaderService: LoaderService = inject(LoaderService);
+  private readonly loaderService: LoaderService = inject(LoaderService);
   private readonly messageService: MessageService = inject(MessageService);
 
-  private readonly _users$: BehaviorSubject<User[]> = new BehaviorSubject<User[]>([]);
-  public readonly users$: Observable<User[]> = this._users$.asObservable();
+  private readonly _usersSubject: BehaviorSubject<User[]> = new BehaviorSubject<User[]>([]);
+  readonly users$: Observable<User[]> = this._usersSubject.asObservable();
 
-  public setUsers(users: User[]): void {
-    this._users$.next(users);
+  setUsers(users: User[]): void {
+    this._usersSubject.next(users);
   }
 
-  public getUsers(): Observable<User[]> {
+  getUsers(): Observable<User[]> {
     return this.users$;
   }
 
-  public loadUsers(): Observable<User[]> {
+  loadUsers(): Observable<User[]> {
     this.loaderService.showLoader();
 
     return this.userApi.getUsers().pipe(
